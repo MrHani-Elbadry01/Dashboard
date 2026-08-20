@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+
+    /* background:linear-gradient(135deg,#1e3c72,#2a5298); */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+}
+
+.container{
+
+    width:450px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.2);
+}
+
+.logo{
+    width:120px;
+    margin-bottom:20px;
+    filter:drop-shadow(0 5px 10px rgba(0,0,0,.4));
+    border-radius: 50%;
+}
+
+h2{
+    color: #15a995;
+    margin-bottom:10px;
+    font-size:30px;
+
+}
+
+p{
+
+    color:#15a995;
+    margin-bottom:30px;
+    font-weight: bold;
+}
+
+button{
+
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#15a995;
+    color:white;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 8px 18px rgba(0,200,83,.4);
+
+}
+
+button:hover{
+
+    background:#33897f;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 24px rgba(0,200,83,.55);
+
+}
+
+button:active{
+
+    transform:scale(.97);
+
+}
+
+.loading-overlay{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.45);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    backdrop-filter:blur(4px);
+
+}
+
+
+.loader-box{
+
+    width:320px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+
+.spinner{
+
+    width:70px;
+
+    height:70px;
+
+    margin:auto;
+
+    border:7px solid #ddd;
+
+    border-top:7px solid #0d47a1;
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+
+}
+
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+button:disabled{
+
+    background:#999;
+
+    cursor:not-allowed;
+
+}
+
+.toast{
+
+    position:fixed;
+
+    top:30px;
+
+    right:30px;
+
+    background:#28a745;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+    opacity:0;
+
+    transform:translateY(-30px);
+
+    transition:.4s;
+
+    z-index:10000;
+
+}
+
+
+.toast.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}

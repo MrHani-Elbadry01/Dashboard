@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>تسجيل الحضور</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<h1>
+الأستاذ هاني البدري
+</h1>
+
+
+<p class="desc">
+تسجيل حضور الطلاب
+</p>
+
+
+
+<label>
+كود الطالب
+</label>
+
+
+
+<input
+type="text"
+id="attendanceCode"
+placeholder="مثال : ST1001"
+>
+
+
+
+<button id="attendanceBtn">
+
+تسجيل الحضور
+
+</button>
+
+<div id="toast" class="toast"></div>
+
+<div id="attendanceSuccess">
+
+✅ تم تسجيل حضورك بنجاح
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- Loading Overlay -->
+
+<div id="loadingOverlay" class="loading-overlay">
+
+
+    <div class="loader-box">
+
+
+        <div class="spinner"></div>
+
+
+        <h3>
+            جاري تسجيل الحضور...
+        </h3>
+
+
+        <p>
+            يرجى الانتظار
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- Toast -->
+
+
+
+
+
+<script src="attendance.js"></script>
+
+
+</body>
+
+</html>

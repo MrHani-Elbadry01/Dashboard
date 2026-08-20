@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المصروفات</title>
+
+<link rel="stylesheet" href="fees.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="loading-overlay">
+
+    <div class="loader-box">
+
+        <div class="spinner"></div>
+
+        <h3>جاري تحميل البيانات...</h3>
+
+        <p>يرجى الانتظار</p>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+<h1>💰 إدارة المصروفات</h1>
+
+<div class="cards">
+
+<div class="card green">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+<h2 id="paidCount">0</h2>
+
+<span>الطلاب المدفوعين</span>
+
+</div>
+
+<div class="card red">
+
+<i class="fa-solid fa-wallet"></i>
+
+<h2 id="unpaidCount">0</h2>
+
+<span>المتأخرين</span>
+
+</div>
+
+</div>
+
+<div class="topBar">
+
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 ابحث بالاسم أو الكود">
+
+<select id="filterStatus">
+
+<option value="all">الكل</option>
+
+<option value="paid">المدفوعين</option>
+
+<option value="unpaid">غير المدفوعين</option>
+
+</select>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>الكود</th>
+
+<th>الاسم</th>
+
+<th>الحالة</th>
+
+<th>تاريخ الدفع</th>
+
+<th>الإجراء</th>
+
+</tr>
+
+</thead>
+
+<tbody id="paymentsTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="fees.js"></script>
+
+</body>
+
+</html>

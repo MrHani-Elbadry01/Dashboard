@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تسجيل الغياب</title>
+
+    <link rel="stylesheet" href="teacher.css">
+
+</head>
+
+<div id="toast" class="toast">
+    ✅ تم تسجيل الغياب بنجاح
+</div>
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- اللوجو -->
+
+    <img 
+    src="./623362388_3086848998188403_6261243284070930839_n.jpg" 
+    alt="Logo" 
+    class="logo">
+
+
+    <h2>
+        لوحة تسجيل الغياب
+    </h2>
+
+
+    <p>
+        اضغط على الزر لتسجيل غياب الطلاب غير الحاضرين.
+    </p>
+
+
+
+    <button 
+    id="absentBtn"
+    onclick="markAbsent()">
+
+        تسجيل الغياب
+
+    </button>
+
+
+
+</div>
+
+
+
+<!-- Loading -->
+
+<div id="loadingOverlay" class="loading-overlay">
+
+
+    <div class="loader-box">
+
+
+        <div class="spinner"></div>
+
+
+        <h3>
+            جاري تسجيل الغياب...
+        </h3>
+
+
+        <p>
+            يرجى الانتظار
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script src="teacher.js"></script>
+
+
+</body>
+
+</html>

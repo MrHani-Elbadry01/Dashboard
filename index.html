@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>لوحة التحكم</title>
+
+<link rel="stylesheet" href="dashboard.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+
+<body>
+<div class="sidebar">
+
+
+    <div class="logo">
+
+        <h2>MR. Hany</h2>
+
+    </div>
+
+
+
+    <ul>
+
+
+        <li class="active">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <span>Dashboard</span>
+
+        </li>
+
+
+
+        <li onclick="location.href='student.html'">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+            <span>الطلاب</span>
+
+        </li>
+
+
+
+        <li onclick="location.href='Add.html'">
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+
+            <span>تسجيل طالب جديد</span>
+
+        </li>
+
+
+
+        <li onclick="location.href='attendance.html'">
+
+            <i class="fa-solid fa-calendar-check"></i>
+
+            <span>الحضور</span>
+
+        </li>
+
+
+
+        <li onclick="location.href='assistant.html'">
+
+            <i class="fa-solid fa-qrcode"></i>
+
+            <span>QR Scanner</span>
+
+        </li>
+
+        <li onclick="location.href='fees.html'">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <span>المصروفات</span>
+
+        </li>
+
+
+    </ul>
+
+
+</div>
+
+<div class="main">
+<div class="header">
+
+
+    <h1>
+        📊 لوحة تحكم أستاذ هاني البدري
+    </h1>
+
+
+    <p>
+        إدارة الطلاب والحضور والمصروفات
+    </p>
+
+
+</div>
+
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card blue">
+
+<i class="fa-solid fa-users"></i>
+
+<h2 id="studentsCount">0</h2>
+
+<span>إجمالي الطلاب</span>
+
+</div>
+
+
+
+
+
+<div class="card green">
+
+<i class="fa-solid fa-user-check"></i>
+
+<h2 id="attendanceCount">0</h2>
+
+<span>الحاضرين اليوم</span>
+
+</div>
+
+
+
+
+
+<div class="card red">
+
+<i class="fa-solid fa-user-xmark"></i>
+
+<h2 id="absentCount">0</h2>
+
+<span>الغائبين</span>
+
+</div>
+
+
+
+
+
+<div class="card orange">
+
+<i class="fa-solid fa-wallet"></i>
+
+<h2 id="feesCount">0</h2>
+
+<span>المصروفات المدفوعة</span>
+
+</div>
+
+
+
+
+
+<div class="card orange">
+
+<i class="fa-solid fa-wallet"></i>
+
+<h2 id="unpaidCount">0</h2>
+
+<span>المتأخرين بالمصروفات</span>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="topBar">
+
+
+
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 ابحث بالاسم أو الكود أو الصف">
+
+
+
+<button id="absentBtn">
+
+<i class="fa-solid fa-user-slash"></i>
+
+إنهاء اليوم
+
+</button>
+
+
+
+
+<button id="archiveBtn">
+
+<i class="fa-solid fa-box-archive"></i>
+
+إغلاق الشهر
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="table-container">
+
+
+<table>
+
+
+
+<thead>
+
+
+<tr>
+
+<th>الكود</th>
+
+<th>الاسم</th>
+
+<th>الصف</th>
+
+<th>المجموعة</th>
+
+<th>الحالة</th>
+
+<th>واتساب</th>
+
+</tr>
+
+
+
+</thead>
+
+
+
+
+<tbody id="studentsTable">
+
+
+<!-- البيانات هتيجي من JavaScript -->
+
+<!-- مثال للشكل المطلوب:
+
+<tr>
+
+<td data-label="الكود">101</td>
+
+<td data-label="الاسم">محمد أحمد</td>
+
+<td data-label="الصف">ثالثة</td>
+
+<td data-label="المجموعة">A</td>
+
+<td data-label="الحالة">
+<span class="present">حاضر</span>
+</td>
+
+<td data-label="واتساب">
+<button>إرسال</button>
+</td>
+
+<td data-label="المصروفات">
+مدفوع
+</td>
+
+</tr>
+
+-->
+
+
+</tbody>
+
+
+
+</table>
+
+
+</div>
+
+
+
+</div>
+    </div>
+
+<!-- Loading -->
+<div id="loadingOverlay" class="loading-overlay">
+
+    <div class="loader-box">
+
+        <div class="spinner"></div>
+
+        <h3 id="loadingTitle">جاري تحميل البيانات...</h3>
+
+        <p id="loadingText">يرجى الانتظار...</p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= Confirmation Modal ================= -->
+
+<div id="confirmOverlay" class="confirm-overlay">
+
+    <div class="confirm-box">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        <h2>تأكيد العملية</h2>
+
+        <p id="confirmMessage"></p>
+
+        <div class="confirm-buttons">
+
+            <button id="confirmYes" class="yesBtn">
+                تأكيد
+            </button>
+
+            <button id="confirmNo" class="noBtn">
+                إلغاء
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+
+</html>
